@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio Arrays 1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-card">
+        <div class="Titulo">
+            <h2 class="exercise-title"> ☐ Ejercicio Arrays 01: Recorrer con For y While</h2>
+        </div>
+
+        <div class="instruction-box">
+            <p>Recorre el array usando dos bucles distintos: For y While.</p>
+        </div>
+
+        <div class="array-display-box">
+            <p>Array: <span id="array-ejemplo">[15, 8, 23, 42, 7, 99, 14, 33, 50, 61]</span></p>
+        </div>
+
+        <div id="output-container" class="output-container">
+            <p class="click-instruction" id="click-instruction-text">Haz clic para recorrer el array</p>
+            </div>
+        
+        <button class="action-button" onclick="recorrerArray()">
+            ¡Recorrer!
+        </button>
+    </div>
+    
+    <script>
+
+        const arrayEjemplo = [15, 8, 23, 42, 7, 99, 14, 33, 50, 61];
+
+function recorrerArray() {
+    const outputContainer = document.getElementById('output-container');
+    
+    let contenidoHTML = '';
+
+    contenidoHTML += '<p class="section-title">== RECORRIDO CON FOR ==</p>';
+    for (let i = 0; i < arrayEjemplo.length; i++) {
+        contenidoHTML += `Índice ${i}: ${arrayEjemplo[i]}<br>`;
+    }
+    
+    contenidoHTML += '<p class="separator">====================</p>';
+    
+    contenidoHTML += '<p class="section-title">== RECORRIDO CON WHILE ==</p>';
+    let i = 0; 
+    while (i < arrayEjemplo.length) {
+        contenidoHTML += `Índice ${i}: ${arrayEjemplo[i]}<br>`;
+        i++; 
+    }
+    
+    outputContainer.innerHTML = contenidoHTML;
+
+    document.querySelector('.action-button').disabled = true;
+    document.querySelector('.action-button').innerText = '¡Recorrido Finalizado!';
+    
+    console.log("Array recorrido con éxito.");
+}
+
+    </script>
+
+</body>
+</html>
